@@ -1,0 +1,31 @@
+enable
+configure terminal
+hostname SW1
+vlan 10
+name HR
+exit
+interface range FastEthernet0/1 - 2
+switchport mode access
+switchport access vlan 10
+exit
+vlan 20
+name FINANCE
+exit
+interface range FastEthernet0/3 - 4
+switchport mode access
+switchport access vlan 20
+exit
+vlan 30
+name IT
+exit
+interface range FastEthernet0/5 - 6
+switchport mode access
+switchport access vlan 30
+exit
+interface GigabitEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+no shutdown
+exit
+end
+copy running-config startup-config
