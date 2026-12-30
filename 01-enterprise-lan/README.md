@@ -1,8 +1,26 @@
 # Enterprise LAN
 
+**[Python code](lan.py) · [PC addresses](hosts.csv) · [Router commands](R1.txt) · [Example output](example.txt) · [Tests](test_lan.py)**
+
+## Why can HR PC1 reach HR PC2 but lose access to IT?
+
+Run these commands from the repository root using Python 3.9 or newer.
+
+```sh
+python3 01-enterprise-lan/lan.py
+python3 01-enterprise-lan/lan.py --bad-gateway
+python3 01-enterprise-lan/test_lan.py -v
+```
+
+The program reads the two enabled interfaces in R1.txt and checks PC addresses against their subnets. It considers every pair of PCs. For a local destination the switch delivers the frame directly. For a remote destination both PCs need a working gateway so a reply can return.
+
+The second command changes HR PC1's gateway to 192.168.10.99 in memory. Look for two BLOCKED lines and the correct gateway beside each. Run the first command again to restore the baseline.
+
+This model assumes the wiring below, default switch settings and functioning links. It understands the IOS commands in this example only. Use Packet Tracer to observe actual packets.
+
 ## 1. Wire a fresh project
 
-Use one 2911 router, 2 Cisco 2960 switch(es) and 4 PC-PT computers. Use copper straight-through cables. Connect R1 G0/0 to SW1 G0/1 and R1 G0/1 to SW2 G0/1. Leave both switches at their defaults.
+Use one 2911 router, two Cisco 2960 switches and 4 PC-PT computers. Use copper straight-through cables. Connect R1 G0/0 to SW1 G0/1 and R1 G0/1 to SW2 G0/1. Leave both switches at their defaults.
 
 ```mermaid
 flowchart TD

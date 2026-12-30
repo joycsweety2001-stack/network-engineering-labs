@@ -1,0 +1,15 @@
+Predicted paths | offline model, no packets sent
+HR PC1 -> SW1 -> HR PC2
+HR PC1 -> SW1 -> R1 -> SW2 -> IT PC1
+HR PC1 -> SW1 -> R1 -> SW2 -> IT PC2
+HR PC2 -> SW1 -> R1 -> SW2 -> IT PC1
+HR PC2 -> SW1 -> R1 -> SW2 -> IT PC2
+IT PC1 -> SW2 -> IT PC2
+
+Predicted paths | offline model, no packets sent
+HR PC1 -> SW1 -> HR PC2
+BLOCKED HR PC1 <-> IT PC1 | HR PC1 gateway 192.168.10.99, expected 192.168.10.1
+BLOCKED HR PC1 <-> IT PC2 | HR PC1 gateway 192.168.10.99, expected 192.168.10.1
+HR PC2 -> SW1 -> R1 -> SW2 -> IT PC1
+HR PC2 -> SW1 -> R1 -> SW2 -> IT PC2
+IT PC1 -> SW2 -> IT PC2

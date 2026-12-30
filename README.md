@@ -1,18 +1,43 @@
 # Network engineering labs
 
-Two Cisco Packet Tracer exercises show how traffic moves between departments. Start with separate physical networks, then carry three VLANs across one router link.
+Explore two office networks with Python and Cisco IOS. The first lab explains why a PC can reach a neighbor but fail to reach another department. The second builds matching router and switch configurations from one VLAN plan.
 
-| Build in order | What changes | What to observe |
-| --- | --- | --- |
-| [01 · Enterprise LAN](01-enterprise-lan/README.md) | Two switches, two router ports | A bad gateway affects remote traffic but local traffic still works |
-| [02 · Inter-VLAN routing](02-inter-vlan/README.md) | One switch, one trunk, three router subinterfaces | A misplaced access port can prevent even local communication |
+| Project and setup | Python source | Cisco IOS commands | Example output |
+|---|---|---|---|
+| [01 · Enterprise LAN](01-enterprise-lan/README.md) | [Path predictor](01-enterprise-lan/lan.py) | [Router](01-enterprise-lan/R1.txt) | [Six paths before and after a fault](01-enterprise-lan/example.txt) |
+| [02 · Inter-VLAN routing](02-inter-vlan/README.md) | [Configuration generator](02-inter-vlan/vlan.py) | [Router](02-inter-vlan/R1.txt) · [Switch](02-inter-vlan/SW1.txt) | [Generated files and comparison](02-inter-vlan/example.txt) |
 
-## Start here
+## Run the code
 
-Open the first lab and follow its wiring table. Use a fresh Cisco 2911 and Cisco 2960 switches for each build. Each device has its own text configuration where needed. A text file contains commands to enter in the device CLI. Packet Tracer saves the actual topology as a separate .pkt file.
+Use Python 3.9 or newer. Both tools run locally with the standard library. On macOS, download the ZIP from the **Code** menu, unzip it and open Terminal in the extracted folder. Alternatively, clone the repository with Git.
 
-**Status** · Build instructions and expected results only. Both simulations await testing. Record observations in each lab's results file. Save your .pkt file beside it after testing.
+```sh
+git clone https://github.com/joycsweety2001-stack/network-engineering-labs.git
+cd network-engineering-labs
+```
 
-## Follow a packet
+From the folder containing this README, run these commands one at a time.
 
-In Packet Tracer, switch to Simulation mode, filter for ARP and ICMP, then ping a remote PC. Use Capture/Forward to step through the exchange. ARP finds a local hardware address. ICMP carries the ping request and reply. Watch which device forwards the request to the other network.
+```sh
+python3 01-enterprise-lan/lan.py
+python3 01-enterprise-lan/lan.py --bad-gateway
+python3 02-inter-vlan/vlan.py
+python3 02-inter-vlan/vlan.py --output generated
+```
+
+The LAN model predicts six paths. With the fault enabled, only the two paths from HR PC1 to IT are blocked. The VLAN tool checks the saved IOS commands and can write a new pair to a fresh directory.
+
+## Check the results
+
+```sh
+python3 01-enterprise-lan/test_lan.py -v
+python3 02-inter-vlan/test_vlan.py -v
+```
+
+[Four LAN tests](01-enterprise-lan/test_lan.py) and [six VLAN tests](02-inter-vlan/test_vlan.py) cover the offline logic. See the [test run](tests.txt). Neither program connects to live equipment.
+
+## Build the networks in Packet Tracer
+
+Open either project guide above for wiring diagrams, PC addresses, command files and fault recovery. In Simulation mode, filter for ARP and ICMP, then ping a remote PC. Use Capture/Forward to see which device forwards the packet between subnets.
+
+Packet Tracer simulations are pending. The [LAN log](01-enterprise-lan/results.md) and [VLAN log](02-inter-vlan/results.md) are worksheets for real observations. No .pkt files or measured ping results are included yet.

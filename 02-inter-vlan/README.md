@@ -1,8 +1,32 @@
 # Inter-VLAN routing
 
+**[Python code](vlan.py) · [VLAN plan](vlans.csv) · [Router commands](R1.txt) · [Switch commands](SW1.txt) · [Example output](example.txt) · [Tests](test_vlan.py)**
+
+## How do the switch and router agree on VLAN IDs?
+
+Run from the repository root with Python 3.9 or newer.
+
+```sh
+python3 02-inter-vlan/vlan.py
+python3 02-inter-vlan/vlan.py --output generated
+python3 02-inter-vlan/test_vlan.py -v
+```
+
+Each CSV row specifies the VLAN ID, department, inclusive switch port range and router gateway. For Finance, ID 20 appears in the access port assignment, the trunk list and the router's dot1Q tag. The gateway becomes the IPv4 address on subinterface G0/0.20.
+
+The first command compares the generated text with both saved files. MATCH means the text agrees. A difference shows saved lines with a minus sign and generated lines with a plus sign. The second command writes both files to a new directory and refuses to overwrite an existing directory.
+
+**Try a change.** Copy vlans.csv to the repository root as trial.csv. Change the IT VLAN ID from 30 to 40, leaving its IP subnet unchanged. Run the following command to see the affected lines without editing the original files.
+
+```sh
+python3 02-inter-vlan/vlan.py --plan trial.csv
+```
+
+A difference returns exit code 1. Invalid plans return 2. This lab uses VLAN IDs 2 through 1001, access ports 1 through 24 and distinct /24 subnets. The program checks file consistency. Packet Tracer is needed to verify forwarding.
+
 ## 1. Wire a fresh project
 
-Use one 2911 router, 1 Cisco 2960 switch(es) and 6 PC-PT computers. Use copper straight-through cables. Connect R1 G0/0 to SW1 G0/1. This trunk will carry three VLANs.
+Use one 2911 router, one Cisco 2960 switch and 6 PC-PT computers. Use copper straight-through cables. Connect R1 G0/0 to SW1 G0/1. This trunk will carry three VLANs.
 
 ```mermaid
 flowchart TD

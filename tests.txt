@@ -1,0 +1,21 @@
+Python 3.12.16
+test_local_bypasses_gateway (__main__.LanTests.test_local_bypasses_gateway) ... ok
+test_missing_enable_command (__main__.LanTests.test_missing_enable_command) ... ok
+test_routed_path (__main__.LanTests.test_routed_path) ... ok
+test_wrong_gateway_blocks_both_directions (__main__.LanTests.test_wrong_gateway_blocks_both_directions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+test_change_reaches_both_devices (__main__.VlanTests.test_change_reaches_both_devices) ... ok
+test_device_files (__main__.VlanTests.test_device_files) ... ok
+test_duplicate_id (__main__.VlanTests.test_duplicate_id) ... ok
+test_missing_trunk_vlan_shows_diff (__main__.VlanTests.test_missing_trunk_vlan_shows_diff) ... ok
+test_overlapping_networks (__main__.VlanTests.test_overlapping_networks) ... ok
+test_port_conflict (__main__.VlanTests.test_port_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
