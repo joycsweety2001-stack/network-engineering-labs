@@ -1,5 +1,15 @@
 # Inter-VLAN routing
 
+[Packet Tracer project](02-inter-vlan.pkt) · [Recorded ping results](results.md)
+
+Select **Download raw file** on the project page, then open the downloaded file in Cisco Packet Tracer. To reproduce the tests, select **PC0 → Desktop → Command Prompt** and run the commands in the test log.
+
+| Department | VLAN | Packet Tracer devices | Guide labels |
+|---|---|---|---|
+| HR | 10 | PC0 and PC1 | HR PC1 and HR PC2 |
+| Finance | 20 | PC2 and PC3 | Finance PC1 and Finance PC2 |
+| IT | 30 | PC4 and PC5 | IT PC1 and IT PC2 |
+
 **[Python code](vlan.py) · [VLAN plan](vlans.csv) · [Router commands](R1.txt) · [Switch commands](SW1.txt) · [Example output](example.txt) · [Tests](test_vlan.py)**
 
 ## How do the switch and router agree on VLAN IDs?
@@ -80,4 +90,4 @@ Ping HR PC2 again. The PCs now belong to different VLANs. Restore service by rep
 
 ## 6. Save evidence
 
-Fill in results.md. Save the restored project using File → Save As → 02-inter-vlan.pkt. Reopen it and repeat a cross-department ping before adding the file to GitHub.
+Save a working copy with **File → Save As** after restoring VLAN 10 on Fa0/1. Reopen the copy and repeat the cross-department pings. Record new results separately from the original observations.

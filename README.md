@@ -42,4 +42,4 @@ Open either project guide above for wiring diagrams, PC addresses, command files
 
 **Enterprise LAN** · [Open the Packet Tracer file on GitHub](01-enterprise-lan/01-enterprise-lan.pkt) and choose **Download raw file**. See the [recorded ping results](01-enterprise-lan/results.md) for the HR link repair and retest.
 
-**Inter-VLAN routing** · The [VLAN log](02-inter-vlan/results.md) is ready for testing. The second simulation file is still pending.
+**Inter-VLAN routing** · [Open the Packet Tracer file on GitHub](02-inter-vlan/02-inter-vlan.pkt) and choose **Download raw file**. The [test log](02-inter-vlan/results.md) shows how PC0 reached HR, Finance and IT through one switch.
