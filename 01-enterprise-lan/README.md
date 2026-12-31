@@ -1,5 +1,9 @@
 # Enterprise LAN
 
+[Packet Tracer project](01-enterprise-lan.pkt) · [Measured ping results](results.md)
+
+Select **Download raw file** on the project page. In Cisco Packet Tracer, choose **File → Open** and select the downloaded file. PC0 and PC1 are the HR computers. PC2 and PC3 are the IT computers. To test the saved network, open PC0 → Desktop → Command Prompt and run the three commands in the test log.
+
 **[Python code](lan.py) · [PC addresses](hosts.csv) · [Router commands](R1.txt) · [Example output](example.txt) · [Tests](test_lan.py)**
 
 ## Why can HR PC1 reach HR PC2 but lose access to IT?
@@ -59,4 +63,4 @@ Change only HR PC1's gateway to 192.168.10.99. Ping HR PC2 and IT PC1. Only the 
 
 ## 6. Save evidence
 
-Fill in results.md. Save the restored project using File → Save As → 01-enterprise-lan.pkt. Reopen it and repeat a cross-department ping before adding the file to GitHub.
+After restoring the correct gateway, save the router settings with `copy running-config startup-config` at the privileged prompt. Press Enter to accept the filename. Save your working copy in Packet Tracer, reopen it and repeat the cross-department ping. Record new observations separately from the original results.

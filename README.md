@@ -40,4 +40,6 @@ python3 02-inter-vlan/test_vlan.py -v
 
 Open either project guide above for wiring diagrams, PC addresses, command files and fault recovery. In Simulation mode, filter for ARP and ICMP, then ping a remote PC. Use Capture/Forward to see which device forwards the packet between subnets.
 
-Packet Tracer simulations are pending. The [LAN log](01-enterprise-lan/results.md) and [VLAN log](02-inter-vlan/results.md) are worksheets for real observations. No .pkt files or measured ping results are included yet.
+**Enterprise LAN** · [Open the Packet Tracer file on GitHub](01-enterprise-lan/01-enterprise-lan.pkt) and choose **Download raw file**. See the [recorded ping results](01-enterprise-lan/results.md) for the HR link repair and retest.
+
+**Inter-VLAN routing** · The [VLAN log](02-inter-vlan/results.md) is ready for testing. The second simulation file is still pending.
